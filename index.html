@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail Offer Incrementality Lab</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>FIELD EXPERIMENTS / 01</b><span>RETAIL RESEARCH • SYNTHETIC</span></header><main>
+<h1>Redemption isn’t lift.</h1><p class="intro">Would this offer pay for itself? Compare randomized store clusters on net contribution, with paired controls, a pre-period check and a parallel view of redemptions.</p>
+<div class="book"><aside aria-label="Experiment settings"><h2>Study setup</h2><form id="settings">
+<label>Market<select name="market"><option value="all">All</option><option value="0">Coastal</option><option value="1">Metro</option><option value="2">Inland</option></select></label>
+<label>Product family<select name="cat"><option value="all">All</option><option value="0">Pantry</option><option value="1">Household</option><option value="2">Personal care</option></select></label>
+<label>Offer window<select name="window"><option value="full">Days 61–120</option><option value="early">Days 61–90</option><option value="late">Days 91–120</option></select></label>
+<label>Baseline window<select name="baseline"><option value="full">Days 1–60</option><option value="recent">Days 31–60</option></select></label>
+<label>Adjacent-market pairs<select name="spill"><option value="include">Include all pairs</option><option value="exclude">Exclude overlap risk</option></select></label>
+<label>Min. lift ($ / pair-day)<input name="hurdle" type="number" value="50" min="0" step="10"></label>
+<label>Max. placebo gap ($ / pair-day)<input name="guard" type="number" value="100" min="0" step="10"></label>
+<button type="reset">Restore baseline</button></form></aside><article>
+<div class="marker">01 / LAUNCH ASSESSMENT</div><h2 id="recommend"></h2><p id="scope"></p><div class="readout" id="metrics"></div>
+<p id="change" aria-live="polite"></p>
+<div class="marker">02 / EVIDENCE</div><h2>Where do pairs land?</h2><p>Each dot is one treated-minus-control change. The cyan strip is the approximate 95% interval across pairs.</p>
+<div id="graphic"></div><button id="export">Download filtered pair evidence CSV</button>
+<details><summary>Exact pair values</summary><div class="evidence" id="evidence"></div></details><details><summary>Method and caveats</summary><p>One cluster in each pair was assigned the offer. Results include all assigned clusters regardless of redemption (intent-to-treat). The comparison subtracts the pre-offer cluster gap from the offer-period gap. The placebo uses days 31–60 versus 1–30 irrespective of baseline selection. Nearby controls can be affected by the offer; exclusion is a sensitivity check, not proof of no spillover. The interval is a normal approximation using pair-level variation; results are synthetic and assume independent pairs. The page uses pre-aggregated data, not raw transactions.</p></details></article></div></main><script src="data.js"></script><script src="lab.js"></script><script src="ui.js"></script></body></html>
